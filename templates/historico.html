@@ -1,0 +1,680 @@
+
+<!-- ===========================================================================
+     ESTRUTURA BÁSICA DO DOCUMENTO HTML
+     =========================================================================== -->
+<!DOCTYPE html> <!-- Define que este documento é HTML5 moderno -->
+<html lang="pt-BR"> <!-- Define o idioma como Português do Brasil (ajuda corretores e SEO) -->
+<head>
+    <!-- Metadados essenciais -->
+    <meta charset="UTF-8"> <!-- Permite usar acentos e caracteres especiais (UTF-8) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade: Ajusta site para celulares -->
+    <title>Histórico de Devocionais</title> <!-- Título que aparece na aba do navegador -->
+    
+    <!-- Link para CSS externo (estilos globais se houver) -->
+    <!-- url_for é uma função do Python/Flask que gera o link correto para a pasta static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- =======================================================================
+         ESTILOS CSS (DESIGN E APARÊNCIA)
+         ======================================================================= -->
+    <style>
+        /* Container Principal: Centraliza tudo e limita a largura máxima */
+        .historico-container {
+            max-width: 1000px; /* Não deixa a página ficar "esticada" demais em telas grandes */
+            margin: 0 auto;    /* Centraliza horizontalmente */
+            padding: 20px;     /* Espaçamento interno */
+        }
+        
+        /* Área de Filtros: A caixa cinza com os campos de busca */
+        .filtros {
+            background: #f8f9fa; /* Fundo cinza claro */
+            padding: 20px;
+            border-radius: 10px; /* Bordas arredondadas */
+            margin-bottom: 30px;
+            /* Grid Layout: Cria colunas que se ajustam sozinhas (responsivo) */
+            display: grid;
+            /* auto-fit: Cria tantas colunas quantas couberem, mínimo 200px cada */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; /* Espaço entre os filtros */
+        }
+        
+        /* Estilo para cada grupo de filtro (Label + Input) */
+        .filtro-grupo {
+            display: flex;
+            flex-direction: column; /* Coloca o Label em cima do Input */
+        }
+        
+        .filtro-grupo label {
+            font-weight: 600;    /* Negrito */
+            margin-bottom: 5px;  /* Espaço entre label e input */
+            color: #2c3e50;      /* Cor azul escuro profissional */
+        }
+        
+        /* Estilo dos campos de texto e seleção */
+        .filtro-grupo input, .filtro-grupo select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        /* Grid de Cards: Onde os devocionais aparecem */
+        .lista-devocionais {
+            display: grid;
+            /* Cards com no mínimo 300px de largura */
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        /* O Card do Devocional (Caixinha branca) */
+        .card-devocional {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra suave */
+            transition: all 0.3s ease; /* Animação suave ao passar o mouse */
+            border: 1px solid #e0e0e0;
+            position: relative; /* Para posicionar o indicador absoluto */
+        }
+        
+        /* Efeito Hover: Quando passa o mouse no card */
+        .card-devocional:hover {
+            transform: translateY(-5px); /* Sobe um pouquinho */
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15); /* Sombra aumenta */
+            border-color: #3498db; /* Borda fica azul */
+        }
+        
+        /* Tipografia do Card */
+        .card-titulo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .card-meta { /* Data e Referência */
+            font-size: 12px;
+            color: #7f8c8d; /* Cinza médio */
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between; /* Um na esquerda, outro na direita */
+            align-items: center;
+        }
+        
+        /* Resumo do texto com "..." se for muito grande */
+        .card-preview {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            max-height: 80px;
+            overflow: hidden; /* Esconde o que passar da altura */
+            text-overflow: ellipsis; /* Adiciona "..." */
+            display: -webkit-box;
+            line-clamp: 3; /* Limita a 3 linhas (Webkit) */
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+        
+        /* Área dos botões (Ver / Editar) */
+        .card-acoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Estilo base dos botões */
+        .btn-card {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        /* Botão Azul (Ver) */
+        .btn-ver {
+            background: #3498db;
+            color: white;
+            flex: 1; /* Ocupa metade do espaço */
+        }
+        
+        .btn-ver:hover {
+            background: #2980b9; /* Escurece no hover */
+        }
+        
+        /* Botão Laranja (Editar) */
+        .btn-editar {
+            background: #f39c12;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-editar:hover {
+            background: #d68910;
+        }
+        
+        /* Painel de Estatísticas (Topo) */
+        .estatisticas {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between; /* Espalha os itens */
+            flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+            gap: 10px;
+        }
+        
+        .estatistica-item {
+            text-align: center;
+            padding: 10px;
+            min-width: 120px;
+        }
+        
+        .estatistica-valor {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .estatistica-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Controles de Paginação (1, 2, 3...) */
+        .paginacao {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-pagina {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-pagina:hover {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .btn-pagina.ativo { /* Página atual */
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        /* Bolinha verde/vermelha indicando status */
+        .card-indicador {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%; /* Faz virar bola */
+            background: #27ae60; /* Verde (Completo) */
+        }
+        
+        .card-indicador.incompleto {
+            background: #e74c3c; /* Vermelho (Incompleto) */
+        }
+        
+        /* Design do estado vazio (Busca sem resultados) */
+        .sem-resultados {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 16px;
+            grid-column: 1 / -1; /* Ocupa todas as colunas do grid */
+        }
+        
+        .sem-resultados i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+            color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+    <div class="historico-container">
+        <h1 style="margin-bottom: 10px;">📚 Histórico de Devocionais</h1>
+        <!-- Jinja2: Mostra contagem total vinda do servidor Python -->
+        <p style="color: #7f8c8d; margin-bottom: 30px;">
+            {{ devocionais|length }} devocionais encontrados
+            <a href="/" style="float: right; text-decoration: none; color: #3498db;">➕ Novo Devocional</a>
+        </p>
+        
+        <!-- ===================================================================
+             PAINEL DE ESTATÍSTICAS (Calculado no Servidor via Jinja2)
+             =================================================================== -->
+        <div class="estatisticas">
+            <div class="estatistica-item">
+                <div class="estatistica-valor">{{ devocionais|length }}</div>
+                <div class="estatistica-label">Total</div>
+            </div>
+            <div class="estatistica-item">
+                <div class="estatistica-valor">
+                    <!-- Filtra lista para contar apenas os que têm mensagem -->
+                    {{ devocionais|selectattr('mensagem')|list|length }}
+                </div>
+                <div class="estatistica-label">Com Mensagem</div>
+            </div>
+            <div class="estatistica-item">
+                <div class="estatistica-valor">
+                    {{ devocionais|selectattr('versiculo')|list|length }}
+                </div>
+                <div class="estatistica-label">Com Versículo</div>
+            </div>
+            <div class="estatistica-item">
+                <div class="estatistica-valor">
+                    <!-- Lógica complexa de Jinja2 para contar últimos 7 dias -->
+                    {% set hoje = now().date() %}
+                    {% set recentes = devocionais|selectattr('data')|list %}
+                    {% set ultimos_7_dias = recentes|selectattr('data', '>=', hoje - timedelta(days=7))|list|length %}
+                    {{ ultimos_7_dias }}
+                </div>
+                <div class="estatistica-label">Últimos 7 dias</div>
+            </div>
+        </div>
+        
+        <!-- ===================================================================
+             CONTROLES DE FILTRO (Interação via JavaScript)
+             =================================================================== -->
+        <div class="filtros">
+            <!-- Busca textual -->
+            <div class="filtro-grupo">
+                <label for="filtro-busca">🔍 Buscar por texto:</label>
+                <!-- onkeyup: Filtra enquanto digita -->
+                <input type="text" id="filtro-busca" placeholder="Digite tema, versículo, etc..." 
+                       onkeyup="filtrarDevocionais()">
+            </div>
+            
+            <!-- Filtro de Data -->
+            <div class="filtro-grupo">
+                <label for="filtro-data">📅 Filtrar por data:</label>
+                <select id="filtro-data" onchange="filtrarDevocionais()">
+                    <option value="todos">Todos</option>
+                    <option value="hoje">Hoje</option>
+                    <option value="semana">Esta semana</option>
+                    <option value="mes">Este mês</option>
+                    <option value="ano">Este ano</option>
+                </select>
+            </div>
+            
+            <!-- Ordenação -->
+            <div class="filtro-grupo">
+                <label for="filtro-ordem">📊 Ordenar por:</label>
+                <select id="filtro-ordem" onchange="ordenarDevocionais()">
+                    <option value="recentes">Mais recentes</option>
+                    <option value="antigos">Mais antigos</option>
+                    <option value="az">A-Z (tema)</option>
+                    <option value="za">Z-A (tema)</option>
+                </select>
+            </div>
+            
+            <!-- Filtro de Status -->
+            <div class="filtro-grupo">
+                <label for="filtro-completude">✅ Completude:</label>
+                <select id="filtro-completude" onchange="filtrarDevocionais()">
+                    <option value="todos">Todos</option>
+                    <option value="completos">Completos</option>
+                    <option value="incompletos">Incompletos</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Contador dinâmico (JavaScript atualiza isso) -->
+        <div id="contador-resultados" style="margin: 15px 0; font-size: 14px; color: #7f8c8d;">
+            Mostrando {{ devocionais|length }} de {{ devocionais|length }} devocionais
+        </div>
+        
+        <!-- Grid vazio onde os cards serão injetados -->
+        <div class="lista-devocionais" id="lista-devocionais">
+            <!-- Renderizado via JavaScript -->
+        </div>
+        
+        <!-- Área de paginação -->
+        <div class="paginacao">
+            <!-- Renderizado via JavaScript -->
+        </div>
+    </div>
+    
+    <!-- =======================================================================
+         TRANSFERÊNCIA DE DADOS (PYTHON -> JAVASCRIPT)
+         ======================================================================= -->
+    
+    <!-- ✅ TÉCNICA AVANÇADA: JSON Injection -->
+    <!-- Colocamos os dados brutos num script type="application/json" -->
+    <!-- Isso é mais seguro e limpo do que colocar variável JS direta -->
+    <script id="dados-devocionais" type="application/json">
+        {{ devocionais|tojson|safe }}
+    </script>
+    
+    <script>
+        // =====================================================================
+        // LÓGICA JAVASCRIPT (CLIENT-SIDE)
+        // =====================================================================
+        
+        // 1. Recupera os dados do HTML acima
+        const rawData = document.getElementById('dados-devocionais').textContent;
+        // 2. Converte texto JSON para Objeto JavaScript Real (Array)
+        let todosDevocionais = JSON.parse(rawData);
+        
+        // Variáveis de Estado
+        let devocionaisFiltrados = [...todosDevocionais]; // Cópia para filtrar sem perder originais
+        let paginaAtual = 1;
+        const itensPorPagina = 12; // Quantos cards por página
+        
+        console.log('Sistema carregado. Total:', todosDevocionais.length);
+        
+        // --- FUNÇÃO DE FILTRAGEM PRINCIPAL ---
+        function filtrarDevocionais() {
+            // Pega os valores atuais dos inputs
+            const busca = document.getElementById('filtro-busca').value.toLowerCase();
+            const dataFiltro = document.getElementById('filtro-data').value;
+            const completude = document.getElementById('filtro-completude').value;
+            
+            // Filtra o array original
+            devocionaisFiltrados = todosDevocionais.filter(devocional => {
+                // 1. Lógica de Busca Textual
+                let passaBusca = true;
+                if (busca) {
+                    // Verifica se o texto digitado existe em algum desses campos
+                    passaBusca = (
+                        (devocional.tema && devocional.tema.toLowerCase().includes(busca)) ||
+                        (devocional.versiculo && devocional.versiculo.toLowerCase().includes(busca)) ||
+                        (devocional.mensagem && devocional.mensagem.toLowerCase().includes(busca)) ||
+                        (devocional.ref && devocional.ref.toLowerCase().includes(busca))
+                    );
+                }
+                
+                // 2. Lógica de Data
+                let passaData = true;
+                if (dataFiltro !== 'todos' && devocional.data) {
+                    const dataDevocional = new Date(devocional.data);
+                    const hoje = new Date();
+                    // Zera as horas para comparar apenas dia/mês/ano
+                    const dataFormatada = new Date(dataDevocional.getFullYear(), dataDevocional.getMonth(), dataDevocional.getDate());
+                    const hojeFormatado = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+                    
+                    switch(dataFiltro) {
+                        case 'hoje':
+                            passaData = dataFormatada.getTime() === hojeFormatado.getTime();
+                            break;
+                        case 'semana':
+                            const umaSemanaAtras = new Date(hojeFormatado);
+                            umaSemanaAtras.setDate(hojeFormatado.getDate() - 7);
+                            passaData = dataFormatada >= umaSemanaAtras; // Últimos 7 dias
+                            break;
+                        case 'mes':
+                            passaData = dataDevocional.getMonth() === hoje.getMonth() && 
+                                       dataDevocional.getFullYear() === hoje.getFullYear();
+                            break;
+                        case 'ano':
+                            passaData = dataDevocional.getFullYear() === hoje.getFullYear();
+                            break;
+                    }
+                }
+                
+                // 3. Lógica de Completude (Incompleto = falta mensagem ou versículo)
+                let passaCompletude = true;
+                if (completude === 'completos') {
+                    passaCompletude = devocional.mensagem && devocional.versiculo;
+                } else if (completude === 'incompletos') {
+                    passaCompletude = !devocional.mensagem || !devocional.versiculo;
+                }
+                
+                // Só retorna TRUE se passar em TODOS os filtros
+                return passaBusca && passaData && passaCompletude;
+            });
+            
+            // Reseta para página 1 sempre que filtrar
+            paginaAtual = 1; 
+            ordenarDevocionais(false); // Re-ordena (mas não renderiza ainda)
+        }
+        
+        // --- FUNÇÃO DE ORDENAÇÃO ---
+        function ordenarDevocionais(renderizar = true) {
+            const ordem = document.getElementById('filtro-ordem').value;
+            
+            devocionaisFiltrados.sort((a, b) => {
+                switch(ordem) {
+                    case 'recentes': // Data decrescente
+                        return new Date(b.data || 0) - new Date(a.data || 0);
+                    case 'antigos': // Data crescente
+                        return new Date(a.data || 0) - new Date(b.data || 0);
+                    case 'az': // Alfabética A-Z
+                        return (a.tema || '').localeCompare(b.tema || '');
+                    case 'za': // Alfabética Z-A
+                        return (b.tema || '').localeCompare(a.tema || '');
+                    default:
+                        return 0;
+                }
+            });
+            
+            if (renderizar) renderizarDevocionais();
+        }
+        
+        // --- FUNÇÃO DE RENDERIZAÇÃO (CRIA O HTML DOS CARDS) ---
+        function renderizarDevocionais() {
+            const container = document.getElementById('lista-devocionais');
+            const contador = document.getElementById('contador-resultados');
+            
+            // Atualiza texto do contador
+            contador.textContent = `Mostrando ${devocionaisFiltrados.length} de ${todosDevocionais.length} devocionais`;
+            
+            // Estado Vazio (Sem resultados)
+            if (devocionaisFiltrados.length === 0) {
+                container.innerHTML = `
+                    <div class="sem-resultados">
+                        <div>🔍</div>
+                        <h3>Nenhum devocional encontrado</h3>
+                        <p>Tente ajustar os filtros de busca</p>
+                        <button onclick="limparFiltros()" class="btn-card btn-ver" style="margin-top: 15px;">
+                            Limpar Filtros
+                        </button>
+                    </div>
+                `;
+                document.querySelector('.paginacao').style.display = 'none';
+                return;
+            }
+            
+            // --- Lógica de Paginação ---
+            const inicio = (paginaAtual - 1) * itensPorPagina;
+            const fim = inicio + itensPorPagina;
+            // Pega apenas o pedaço do array correspondente à página atual
+            const devocionaisPagina = devocionaisFiltrados.slice(inicio, fim);
+            
+            // Cria o HTML de cada card usando map e template literals (crase)
+            container.innerHTML = devocionaisPagina.map(devocional => {
+                // Truncamento de textos longos para não quebrar o layout
+                const titulo = devocional.tema ? 
+                    (devocional.tema.substring(0, 50) + (devocional.tema.length > 50 ? '...' : '')) : 
+                    'Sem título';
+                
+                const data = devocional.data ? devocional.data.substring(0, 10) : 'Sem data';
+                const ref = devocional.ref ? 
+                    (devocional.ref.substring(0, 20) + (devocional.ref.length > 20 ? '...' : '')) : 
+                    'Sem ref.';
+                
+                // Lógica de Preview inteligente: Tenta mostrar versículo, se não, mensagem
+                let preview = '';
+                if (devocional.versiculo) {
+                    preview = `"${devocional.versiculo.substring(0, 100)}${devocional.versiculo.length > 100 ? '...' : ''}"`;
+                } else if (devocional.mensagem) {
+                    preview = `${devocional.mensagem.substring(0, 150)}${devocional.mensagem.length > 150 ? '...' : ''}`;
+                } else {
+                    preview = '<em style="color: #bdc3c7;">Sem conteúdo disponível</em>';
+                }
+                
+                // Define se a bolinha é verde ou vermelha
+                const indicadorClass = (!devocional.mensagem || !devocional.versiculo) ? 'incompleto' : '';
+                
+                // Cria tags visuais (chips) para indicar quais campos estão preenchidos
+                let tagsHtml = '';
+                if (devocional.mensagem) tagsHtml += '<span style="background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 12px; font-size: 11px;">Mensagem</span> ';
+                if (devocional.aplicacao) tagsHtml += '<span style="background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 12px; font-size: 11px;">Aplicação</span> ';
+                if (devocional.oracao) tagsHtml += '<span style="background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 12px; font-size: 11px;">Oração</span> ';
+                
+                // Retorna o HTML do card individual
+                return `
+                    <div class="card-devocional">
+                        <div class="card-indicador ${indicadorClass}"></div>
+                        <div class="card-titulo">${titulo}</div>
+                        <div class="card-meta">
+                            <span>📅 ${data}</span>
+                            <span>🔖 ${ref}</span>
+                        </div>
+                        <div class="card-preview">${preview}</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px;">
+                            ${tagsHtml}
+                        </div>
+                        <div class="card-acoes">
+                            <a href="/devocional/${devocional.id}" class="btn-card btn-ver">👁️ Ver</a>
+                            <button onclick="editarDevocional('${devocional.id}')" class="btn-card btn-editar">✏️ Editar</button>
+                        </div>
+                    </div>
+                `;
+            }).join(''); // Junta todos os cards em uma string só
+            
+            atualizarPaginacao();
+        }
+        
+        // --- GERADOR DE BOTÕES DE PAGINAÇÃO ---
+        function atualizarPaginacao() {
+            const totalPaginas = Math.ceil(devocionaisFiltrados.length / itensPorPagina);
+            const paginacao = document.querySelector('.paginacao');
+            
+            if (totalPaginas <= 1) {
+                paginacao.style.display = 'none'; // Esconde se só tiver 1 página
+                return;
+            }
+            
+            let html = '';
+            // Botão Anterior
+            if (paginaAtual > 1) {
+                html += `<button class="btn-pagina" onclick="mudarPagina(${paginaAtual - 1})">← Anterior</button>`;
+            }
+            
+            // Lógica para mostrar apenas 5 botões de cada vez (ex: 3, 4, [5], 6, 7)
+            const inicioPagina = Math.max(1, paginaAtual - 2);
+            const fimPagina = Math.min(totalPaginas, inicioPagina + 4);
+            
+            for (let i = inicioPagina; i <= fimPagina; i++) {
+                html += `<button class="btn-pagina ${i === paginaAtual ? 'ativo' : ''}" onclick="mudarPagina(${i})">${i}</button>`;
+            }
+            
+            // Botão Próximo
+            if (paginaAtual < totalPaginas) {
+                html += `<button class="btn-pagina" onclick="mudarPagina(${paginaAtual + 1})">Próxima →</button>`;
+            }
+            
+            paginacao.innerHTML = html;
+            paginacao.style.display = 'flex';
+        }
+        
+        function mudarPagina(novaPagina) {
+            paginaAtual = novaPagina;
+            renderizarDevocionais();
+            // Rola suavemente para o topo ao mudar de página
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Placeholder para edição (Ação futura)
+        function editarDevocional(id) {
+            const devocional = todosDevocionais.find(d => d.id === id);
+            if (devocional) {
+                const titulo = devocional.tema ? devocional.tema.substring(0, 30) : 'Sem título';
+                if (confirm(`Editar devocional "${titulo}..."?`)) {
+                    alert('Funcionalidade de edição será implementada em breve!');
+                }
+            } else {
+                alert('Devocional não encontrado!');
+            }
+        }
+        
+        function limparFiltros() {
+            // Reseta todos os inputs
+            document.getElementById('filtro-busca').value = '';
+            document.getElementById('filtro-data').value = 'todos';
+            document.getElementById('filtro-completude').value = 'todos';
+            document.getElementById('filtro-ordem').value = 'recentes';
+            
+            // Reseta estado
+            devocionaisFiltrados = [...todosDevocionais];
+            paginaAtual = 1;
+            renderizarDevocionais();
+        }
+        
+        // --- EXPORTAR PARA JSON (Backup) ---
+        function exportarDados() {
+            const dataStr = JSON.stringify(todosDevocionais, null, 2);
+            // Cria um "link fake" para download
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportFileDefaultName = `devocionais_${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click(); // Simula clique
+        }
+        
+        // --- ATALHOS DE TECLADO ---
+        document.addEventListener('keydown', (e) => {
+            // CTRL + F: Foca na busca
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault(); // Impede o "Localizar" padrão do navegador
+                document.getElementById('filtro-busca').focus();
+            }
+            // CTRL + E: Exporta dados
+            if (e.ctrlKey && e.key === 'e') {
+                e.preventDefault();
+                exportarDados();
+            }
+            // ESC: Limpa busca
+            if (e.key === 'Escape') {
+                document.getElementById('filtro-busca').value = '';
+                filtrarDevocionais();
+            }
+        });
+        
+        // --- INICIALIZAÇÃO ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarDevocionais(); // Primeira renderização
+            
+            // Adiciona dinamicamente o botão de exportar
+            const estatisticas = document.querySelector('.estatisticas');
+            if (estatisticas) {
+                const exportBtn = document.createElement('button');
+                exportBtn.textContent = '📥 Exportar JSON';
+                // CSS inline para o botão
+                exportBtn.style.cssText = `
+                    background: #9b59b6; color: white; border: none; padding: 8px 15px;
+                    border-radius: 5px; cursor: pointer; font-size: 12px; margin-top: 10px;
+                `;
+                exportBtn.onclick = exportarDados;
+                estatisticas.appendChild(exportBtn);
+            }
+        });
+    </script>
+</body>
+</html>

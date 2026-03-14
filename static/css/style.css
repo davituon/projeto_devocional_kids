@@ -1,0 +1,548 @@
+
+/* ============================================
+   DEVOCIONAL KIDS — CSS MODERNO E ALEGRE
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap');
+
+/* ============================================
+   VARIÁVEIS DE COR
+   ============================================ */
+:root {
+  --laranja    : #FF6B35;
+  --roxo       : #8B5CF6;
+  --azul       : #3B82F6;
+  --verde      : #10B981;
+  --coral      : #EF4444;
+  --dourado    : #F59E0B;
+  --amarelo    : #FDE68A;
+  --rosa       : #EC4899;
+  --branco     : #FFFFFF;
+  --cinza-cl   : #F9FAFB;
+  --cinza-md   : #E5E7EB;
+  --cinza-txt  : #374151;
+  --sombra     : 0 4px 24px rgba(0,0,0,0.10);
+  --sombra-lg  : 0 8px 32px rgba(0,0,0,0.15);
+  --radius-sm  : 12px;
+  --radius-md  : 20px;
+  --radius-lg  : 30px;
+  --radius-pill: 50px;
+}
+
+/* ============================================
+   RESET + BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  color: var(--cinza-txt);
+  min-height: 100vh;
+  /* Fundo com bolinhas coloridas sutis */
+  background-color: #FAFBFF;
+  background-image:
+    radial-gradient(circle, #E0E7FF 1.5px, transparent 1.5px),
+    radial-gradient(circle, #FCE7F3 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+/* ============================================
+   SCROLLBAR KIDS
+   ============================================ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--cinza-cl); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--laranja), var(--roxo));
+  border-radius: 10px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header-kids {
+  background: linear-gradient(135deg, var(--laranja) 0%, var(--roxo) 100%);
+  padding: 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sombra-lg);
+}
+
+/* Estrelas decorativas no header */
+.header-kids::before {
+  content: '⭐ ✨ 🌟 ✨ ⭐';
+  position: absolute;
+  top: 8px; left: 0; right: 0;
+  text-align: center;
+  font-size: 1.2rem;
+  opacity: 0.7;
+  letter-spacing: 20px;
+}
+
+.header-kids::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 20px;
+  background: #FAFBFF;
+  clip-path: ellipse(52% 100% at 50% 100%);
+}
+
+.header-kids h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.8rem;
+  color: var(--branco);
+  letter-spacing: 2px;
+  margin-top: 24px;
+  text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+}
+
+.header-kids .subtitulo {
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar-kids {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--branco);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  flex-wrap: wrap;
+}
+
+.navbar-kids a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: var(--branco);
+}
+
+.navbar-kids a:nth-child(1) { background: var(--laranja); }
+.navbar-kids a:nth-child(2) { background: var(--roxo); }
+.navbar-kids a:nth-child(3) { background: var(--azul); }
+.navbar-kids a:nth-child(4) { background: var(--verde); }
+
+.navbar-kids a:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.container-kids {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .container-kids { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card-kids {
+  background: var(--branco);
+  border-radius: var(--radius-md);
+  box-shadow: var(--sombra);
+  padding: 28px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card-kids:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-lg);
+}
+
+.card-kids .card-titulo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================
+   BADGES DE SEÇÃO
+   ============================================ */
+.badge-kids {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--branco);
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.badge-historia { background: linear-gradient(135deg, var(--azul),   #6366F1); }
+.badge-ensino   { background: linear-gradient(135deg, var(--verde),  #059669); }
+.badge-desafio  { background: linear-gradient(135deg, var(--roxo),   var(--rosa)); }
+.badge-oracao   { background: linear-gradient(135deg, var(--coral),  var(--laranja)); }
+
+/* ============================================
+   FORMULÁRIO
+   ============================================ */
+.form-kids .form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-kids label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: var(--roxo);
+}
+
+.form-kids label .emoji-label {
+  margin-right: 6px;
+}
+
+.form-kids input[type="text"],
+.form-kids input[type="date"],
+.form-kids textarea,
+.form-kids select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2.5px solid var(--cinza-md);
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: var(--cinza-txt);
+  background: var(--cinza-cl);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  resize: vertical;
+}
+
+.form-kids input:focus,
+.form-kids textarea:focus,
+.form-kids select:focus {
+  outline: none;
+  border-color: var(--azul);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+}
+
+/* ============================================
+   UPLOAD DE IMAGENS
+   ============================================ */
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.upload-box {
+  border: 2.5px dashed var(--azul);
+  border-radius: var(--radius-md);
+  padding: 20px 12px;
+  text-align: center;
+  cursor: pointer;
+  background: #EFF6FF;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  position: relative;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.upload-box:hover {
+  border-color: var(--roxo);
+  background: #F5F3FF;
+  transform: scale(1.02);
+}
+
+.upload-box .upload-icon { font-size: 2rem; }
+.upload-box .upload-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--azul);
+}
+
+.upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-box .preview-img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+
+/* Cores por módulo */
+.upload-box:nth-child(1) { border-color: var(--azul);   background: #EFF6FF; }
+.upload-box:nth-child(2) { border-color: var(--verde);  background: #ECFDF5; }
+.upload-box:nth-child(3) { border-color: var(--roxo);   background: #F5F3FF; }
+.upload-box:nth-child(4) { border-color: var(--coral);  background: #FEF2F2; }
+
+/* ============================================
+   BOTÕES
+   ============================================ */
+.btn-kids {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.btn-kids:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  filter: brightness(1.08);
+}
+
+.btn-kids:active { transform: scale(0.97); }
+
+.btn-gerar   { background: linear-gradient(135deg, var(--laranja), var(--dourado)); }
+.btn-limpar  { background: linear-gradient(135deg, var(--cinza-md), #9CA3AF); color: var(--cinza-txt); }
+.btn-baixar  { background: linear-gradient(135deg, var(--azul), #6366F1); }
+.btn-excluir { background: linear-gradient(135deg, var(--coral), #F97316); }
+.btn-editar  { background: linear-gradient(135deg, var(--verde), #0D9488); }
+
+.btn-kids-sm {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ============================================
+   SIDEBAR — HISTÓRICO
+   ============================================ */
+.sidebar-kids {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar-kids h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  color: var(--roxo);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.historico-card {
+  background: var(--branco);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  padding: 14px 16px;
+  border-left: 5px solid var(--laranja);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.historico-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
+
+/* Alterna cor da borda por posição */
+.historico-card:nth-child(2n)   { border-left-color: var(--azul); }
+.historico-card:nth-child(3n)   { border-left-color: var(--verde); }
+.historico-card:nth-child(4n)   { border-left-color: var(--roxo); }
+
+.historico-card .hist-tema {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--cinza-txt);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.historico-card .hist-data {
+  font-size: 0.8rem;
+  color: #9CA3AF;
+}
+
+.historico-card .hist-acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ============================================
+   SEPARADOR DE BOLINHAS
+   ============================================ */
+.separador-kids {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 24px 0;
+}
+
+.separador-kids span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.separador-kids span:nth-child(1) { background: var(--laranja); }
+.separador-kids span:nth-child(2) { background: var(--dourado); }
+.separador-kids span:nth-child(3) { background: var(--verde); }
+.separador-kids span:nth-child(4) { background: var(--azul); }
+.separador-kids span:nth-child(5) { background: var(--roxo); }
+.separador-kids span:nth-child(6) { background: var(--coral); }
+.separador-kids .linha-sep {
+  flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--laranja), var(--roxo));
+  border-radius: 2px;
+}
+
+/* ============================================
+   MENSAGENS DE FEEDBACK
+   ============================================ */
+.msg-kids {
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 0.4s ease;
+}
+
+.msg-sucesso {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 2px solid var(--verde);
+}
+
+.msg-sucesso::before { content: '✅'; font-size: 1.2rem; }
+
+.msg-erro {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 2px solid var(--coral);
+}
+
+.msg-erro::before { content: '❌'; font-size: 1.2rem; }
+
+.msg-info {
+  background: #EFF6FF;
+  color: #1E40AF;
+  border: 2px solid var(--azul);
+}
+
+.msg-info::before { content: '💡'; font-size: 1.2rem; }
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+.spinner-kids {
+  width: 48px; height: 48px;
+  border: 5px solid var(--cinza-md);
+  border-top-color: var(--roxo);
+  border-right-color: var(--laranja);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 20px auto;
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-12px); }
+  60%       { transform: translateY(-6px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.06); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+.fade-in  { animation: fadeIn  0.5s ease forwards; }
+.bounce   { animation: bounce  0.8s ease; }
+.pulse    { animation: pulse   2s   ease infinite; }
+.slide-in { animation: slideIn 0.4s ease forwards; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-kids {
+  background: linear-gradient(135deg, var(--coral), var(--roxo));
+  color: var(--branco);
+  text-align: center;
+  padding: 24px 20px;
+  margin-top: 40px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-kids p { opacity: 0.9; }
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 768px) {
+  .header-kids h1 { font-size: 1.8rem; }
+  .upload-grid    { grid-template-columns: 1fr; }
+  .btn-kids       { width: 100%; justify-content: center; }
+  .container-kids { padding: 16px; }
+}

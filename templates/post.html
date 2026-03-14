@@ -1,0 +1,257 @@
+
+<!-- ===========================================================================
+     CONFIGURAÇÃO INICIAL E METADADOS
+     =========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Suporte a caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade -->
+    
+    <!-- Título Dinâmico (Jinja2): O título da aba será "Tema do Devocional | Devocional Web" -->
+    <title>{{ devocional.tema }} | Devocional Web</title>
+    
+    <!-- Importa o CSS global do site -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- =======================================================================
+         CSS ESPECÍFICO DESTA PÁGINA (ESTILOS DE BLOG/POST)
+         ======================================================================= -->
+    <style>
+        /* Container Principal: Centralizado e estreito para facilitar leitura */
+        .post-container {
+            max-width: 700px; /* Largura ideal para leitura (65-75 caracteres por linha) */
+            margin: 0 auto;   /* Centraliza horizontalmente */
+            padding: 40px 20px;
+        }
+        
+        /* Cabeçalho do Artigo (Título + Data) */
+        .cabecalho-post {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee; /* Linha divisória sutil */
+        }
+        
+        /* Meta-informação (Data e Ref) */
+        .data-post {
+            color: #7f8c8d; /* Cinza médio */
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        /* Versículo em Destaque */
+        .versiculo-destaque {
+            background: #f8f9fa; /* Fundo cinza bem claro */
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #3498db; /* Linha azul de destaque */
+            font-style: italic;
+            font-size: 18px; /* Texto grande */
+            line-height: 1.8; /* Espaçamento confortável */
+        }
+        
+        /* Blocos de Texto (Mensagem, Oração...) */
+        .secao {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); /* Sombra suave para destacar do fundo */
+        }
+        
+        .secao h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db; /* Sublinhado azul */
+        }
+        
+        /* --- ESTILOS DE DEPURAÇÃO (TÉCNICOS) --- */
+        /* Caixa de informações técnicas visível apenas em modo debug */
+        .info-tecnica {
+            background: #f1f8ff; /* Azul muito claro */
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 30px;
+            font-family: 'Courier New', monospace; /* Fonte de código */
+            font-size: 12px;
+            color: #586069;
+            border: 1px dashed #c8e1ff; /* Borda pontilhada */
+        }
+        
+        /* Botões de Navegação no rodapé */
+        .nav-botoes {
+            display: flex;
+            justify-content: space-between; /* Um na ponta esquerda, outro na direita */
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-nav {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-nav:hover {
+            background: #2980b9; /* Escurece no hover */
+            transform: translateY(-2px); /* Efeito de elevação */
+        }
+        
+        .btn-nav.disabled {
+            background: #bdc3c7; /* Cinza se desabilitado */
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<!-- ===========================================================================
+     CORPO DA PÁGINA (ESTRUTURA VISUAL)
+     =========================================================================== -->
+<body>
+    <div class="post-container">
+        
+        <!-- BREADCRUMB: Navegação hierárquica (Início > Histórico > Tema) -->
+        <nav style="margin-bottom: 20px; font-size: 14px;">
+            <a href="/">🏠 Início</a> &gt; 
+            <a href="/historico">📚 Histórico</a> &gt; 
+            <!-- Trunca o tema se for muito longo para não quebrar o layout -->
+            <span style="color: #7f8c8d;">{{ devocional.tema[:30] }}{% if devocional.tema|length > 30 %}...{% endif %}</span>
+        </nav>
+        
+        <!-- CABEÇALHO DO ARTIGO -->
+        <div class="cabecalho-post">
+            <h1>{{ devocional.tema }}</h1>
+            <div class="data-post">
+                <!-- Se tiver data, pega os primeiros 10 caracteres (YYYY-MM-DD), senão mostra aviso -->
+                Publicado em: {{ devocional.data[:10] if devocional.data else 'Data não disponível' }}
+                {% if devocional.ref %}
+                | Referência: {{ devocional.ref }}
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- VERSÍCULO (Só mostra se existir) -->
+        {% if devocional.versiculo %}
+        <div class="versiculo-destaque">
+            "{{ devocional.versiculo }}"
+        </div>
+        {% endif %}
+        
+        <!-- MENSAGEM PRINCIPAL -->
+        {% if devocional.mensagem %}
+        <div class="secao">
+            <h3>📖 MENSAGEM</h3>
+            <!-- white-space: pre-line preserva as quebras de linha do texto original -->
+            <p style="white-space: pre-line; line-height: 1.8;">{{ devocional.mensagem }}</p>
+        </div>
+        {% endif %}
+        
+        <!-- APLICAÇÃO (Borda Verde) -->
+        {% if devocional.aplicacao %}
+        <div class="secao" style="border-left: 4px solid #27ae60;">
+            <h3>🎯 APLICAÇÃO PRÁTICA</h3>
+            <p style="white-space: pre-line; line-height: 1.8;">{{ devocional.aplicacao }}</p>
+        </div>
+        {% endif %}
+        
+        <!-- ORAÇÃO (Fundo Roxo Claro) -->
+        {% if devocional.oracao %}
+        <div class="secao" style="background: #f9f2ff; border-left: 4px solid #9b59b6;">
+            <h3>🙏 ORAÇÃO</h3>
+            <p style="white-space: pre-line; line-height: 1.8;">{{ devocional.oracao }}</p>
+        </div>
+        {% endif %}
+        
+        <!-- REFLEXÕES EXTRAS (Grid de 3 Colunas) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0;">
+            {% if devocional.manha %}
+            <div class="secao" style="background: #fff9e6;"> <!-- Amarelo claro -->
+                <h4>🌅 MANHÃ</h4>
+                <!-- Preview de até 150 caracteres -->
+                <p style="font-size: 14px; white-space: pre-line;">{{ devocional.manha[:150] }}{% if devocional.manha|length > 150 %}...{% endif %}</p>
+            </div>
+            {% endif %}
+            
+            {% if devocional.tarde %}
+            <div class="secao" style="background: #e6f7ff;"> <!-- Azul claro -->
+                <h4>☀️ TARDE</h4>
+                <p style="font-size: 14px; white-space: pre-line;">{{ devocional.tarde[:150] }}{% if devocional.tarde|length > 150 %}...{% endif %}</p>
+            </div>
+            {% endif %}
+            
+            {% if devocional.noite %}
+            <div class="secao" style="background: #f0f0f0;"> <!-- Cinza claro -->
+                <h4>🌙 NOITE</h4>
+                <p style="font-size: 14px; white-space: pre-line;">{{ devocional.noite[:150] }}{% if devocional.noite|length > 150 %}...{% endif %}</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- ===================================================================
+             ÁREA DE DEPURAÇÃO (VISÍVEL APENAS SE config.DEBUG FOR TRUE)
+             =================================================================== -->
+        {% if config.DEBUG %}
+        <div class="info-tecnica">
+            <strong>Informações de Depuração:</strong><br>
+            ID: {{ devocional.id }}<br>
+            Tamanho do conteúdo: {{ devocional.mensagem|length if devocional.mensagem else 0 }} caracteres<br>
+            Campos preenchidos: 
+            <!-- Loop complexo para listar quais campos têm dados -->
+            {% set campos = ['tema', 'ref', 'versiculo', 'mensagem', 'aplicacao', 'oracao', 'frase', 'manha', 'tarde', 'noite'] %}
+            {% for campo in campos %}
+                {% if devocional[campo] %}{{ campo }}{% if not loop.last %}, {% endif %}{% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Rodapé com Botões -->
+        <div class="nav-botoes">
+            <a href="/historico" class="btn-nav">← Voltar ao Histórico</a>
+            <a href="/" class="btn-nav">➕ Novo Devocional</a>
+        </div>
+    </div>
+    
+    <!-- =======================================================================
+         JAVASCRIPT DE SUPORTE E DEPURAÇÃO
+         ======================================================================= -->
+    <script>
+        // Log técnico no console do navegador (F12)
+        console.log('Página de devocional carregada:', {
+            id: '{{ devocional.id }}',
+            tema: '{{ devocional.tema }}',
+            data: '{{ devocional.data }}'
+        });
+        
+        // Função utilitária para copiar texto (pode ser ligada a um botão futuro)
+        function copiarVersiculo() {
+            const versiculo = `"{{ devocional.versiculo }}" - {{ devocional.ref }}`;
+            
+            // API moderna de Clipboard
+            navigator.clipboard.writeText(versiculo)
+                .then(() => {
+                    alert('Versículo copiado para a área de transferência!');
+                    console.log('Versículo copiado:', versiculo);
+                })
+                .catch(err => {
+                    console.error('Erro ao copiar:', err);
+                    alert('Erro ao copiar. Use Ctrl+C manualmente.');
+                });
+        }
+        
+        // Métrica de Performance: Mede quanto tempo o usuário demora para clicar em algo
+        let tempoInicio = Date.now();
+        document.addEventListener('click', () => {
+            const tempoDecorrido = Date.now() - tempoInicio;
+            console.log(`Interação após ${tempoDecorrido}ms`);
+        });
+    </script>
+</body>
+</html>

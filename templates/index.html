@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devocional Eu & Deus Kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --laranja   : #FF6B35;
+      --roxo      : #8B5CF6;
+      --azul      : #3B82F6;
+      --verde     : #10B981;
+      --coral     : #EF4444;
+      --dourado   : #F59E0B;
+      --branco    : #FFFFFF;
+      --cinza-cl  : #F9FAFB;
+      --cinza-md  : #E5E7EB;
+      --cinza-txt : #374151;
+      --sombra    : 0 4px 24px rgba(0,0,0,0.10);
+      --sombra-lg : 0 8px 32px rgba(0,0,0,0.15);
+      --radius-md : 20px;
+      --radius-pill: 50px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--cinza-txt);
+      min-height: 100vh;
+      background-image: url('/assets/fundo.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(250, 251, 255, 0.88);
+      z-index: 0;
+      pointer-events: none;
+    }
+    header, nav, .container-kids, footer, .lightbox {
+      position: relative;
+      z-index: 1;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--laranja), var(--roxo));
+      border-radius: 8px;
+    }
+
+    /* HEADER */
+    .header-kids {
+      background: linear-gradient(135deg, var(--laranja) 0%, var(--roxo) 100%);
+      padding: 18px 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--sombra-lg);
+      z-index: 1;
+    }
+    .header-kids::before {
+      content: '⭐  ✨  🌟  ✨  ⭐';
+      position: absolute; top: 8px; left: 0; right: 0;
+      text-align: center; font-size: 1rem; opacity: .75; letter-spacing: 16px;
+      z-index: 0;
+    }
+    .header-kids::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+      height: 22px; background: rgba(250,251,255,0.88);
+      clip-path: ellipse(52% 100% at 50% 100%);
+    }
+    .header-logo {
+      position: absolute;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 80px;
+      width: auto;
+      filter: drop-shadow(2px 2px 6px rgba(0,0,0,0.35));
+      z-index: 2;
+    }
+    .header-kids h1 {
+      font-family: 'Fredoka One', cursive; font-size: 2.6rem;
+      color: var(--branco); letter-spacing: 2px; margin-top: 22px;
+      text-shadow: 3px 3px 0 rgba(0,0,0,.15);
+      position: relative; z-index: 1;
+    }
+    .header-kids .sub {
+      color: rgba(255,255,255,.88); font-size: .95rem;
+      font-weight: 600; margin-top: 6px;
+      position: relative; z-index: 1;
+    }
+      <!-- HEADER COM LOGO PEQUENO NO CANTO -->
+<header class="header-kids">
+
+  <!-- LOGO PEQUENO NO CANTO ESQUERDO -->
+  <div class="header-logo-wrap">
+    <img
+      src="/assets/7.png"
+      alt="Logo"
+      class="header-logo"
+      onerror="this.closest('.header-logo-wrap').style.display='none'"
+    >
+  </div>
+
+  <h1>DEVOCIONAL EU & DEUS KIDS</h1>
+  <p class="sub">♦ Crescendo com Deus todos os dias ♦</p>
+</header>
+
+    /* NAVBAR */
+    .navbar-kids {
+      display: flex; justify-content: center; gap: 12px;
+      padding: 14px 20px; background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06); flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .navbar-kids a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 24px; border-radius: var(--radius-pill);
+      text-decoration: none; font-weight: 700; font-size: .95rem;
+      color: var(--branco); transition: transform .2s, box-shadow .2s;
+    }
+    .nav-inicio  { background: var(--laranja); }
+    .nav-leitura { background: var(--roxo); }
+    .navbar-kids a:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,.15);
+    }
+
+    /* CONTAINER 3 COLUNAS */
+    .container-kids {
+      max-width: 1500px; margin: 0 auto; padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 440px 1fr 300px;
+      gap: 24px; align-items: start;
+    }
+    @media (max-width: 1200px) {
+      .container-kids { grid-template-columns: 1fr 1fr; }
+      .col-sidebar    { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) { .container-kids { grid-template-columns: 1fr; } }
+
+    /* CARD */
+    .card-kids {
+      background: rgba(255,255,255,0.97); border-radius: var(--radius-md);
+      box-shadow: var(--sombra); padding: 24px;
+    }
+    .card-titulo {
+      font-family: 'Fredoka One', cursive; font-size: 1.4rem;
+      color: var(--roxo); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* FORM */
+    .form-grupo { margin-bottom: 16px; }
+    .form-grupo label {
+      display: block; font-weight: 700; font-size: .88rem;
+      color: var(--roxo); margin-bottom: 6px;
+    }
+    .form-grupo input[type="text"],
+    .form-grupo textarea {
+      width: 100%; padding: 11px 13px;
+      border: 2.5px solid var(--cinza-md); border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .93rem;
+      color: var(--cinza-txt); background: var(--cinza-cl);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      resize: vertical;
+    }
+    .form-grupo input:focus,
+    .form-grupo textarea:focus {
+      outline: none; border-color: var(--azul);
+      background: var(--branco);
+      box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+    }
+
+    /* SEPARADOR */
+    .sep { display: flex; align-items: center; gap: 6px; margin: 18px 0; }
+    .sep .linha {
+      flex: 1; height: 2px;
+      background: linear-gradient(90deg, var(--laranja), var(--roxo));
+      border-radius: 2px;
+    }
+    .sep span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .s1{background:var(--laranja)} .s2{background:var(--dourado)}
+    .s3{background:var(--verde)}   .s4{background:var(--azul)}
+    .s5{background:var(--roxo)}    .s6{background:var(--coral)}
+
+    /* UPLOAD */
+    .upload-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 12px; margin-bottom: 18px;
+    }
+    .upload-box {
+      border: 2.5px dashed var(--azul); border-radius: 16px;
+      padding: 14px 8px; text-align: center; cursor: pointer;
+      background: #EFF6FF; position: relative; min-height: 110px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 5px;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .upload-box:hover { border-color: var(--roxo); background: #F5F3FF; transform: scale(1.02); }
+    .upload-box:nth-child(1) { border-color: var(--azul);  background: #EFF6FF; }
+    .upload-box:nth-child(2) { border-color: var(--verde); background: #ECFDF5; }
+    .upload-box:nth-child(3) { border-color: var(--roxo);  background: #F5F3FF; }
+    .upload-box:nth-child(4) { border-color: var(--coral); background: #FEF2F2; }
+    .upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-icon  { font-size: 1.6rem; }
+    .upload-label { font-weight: 700; font-size: .78rem; color: var(--cinza-txt); }
+    .upload-preview {
+      width: 100%; max-height: 80px; object-fit: cover;
+      border-radius: 10px; display: none; margin-top: 4px;
+    }
+
+    /* BOTÕES */
+    .btn-row { display: flex; gap: 10px; margin-top: 4px; }
+    .btn-kids {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; padding: 13px 24px; border: none;
+      border-radius: var(--radius-pill); font-family: 'Nunito', sans-serif;
+      font-size: .97rem; font-weight: 800; cursor: pointer;
+      color: var(--branco); transition: transform .2s, box-shadow .2s, filter .2s;
+      flex: 1; text-decoration: none;
+    }
+    .btn-kids:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18); filter: brightness(1.08);
+    }
+    .btn-kids:active { transform: scale(.97); }
+    .btn-gerar  { background: linear-gradient(135deg, var(--laranja), var(--dourado)); }
+    .btn-limpar { background: linear-gradient(135deg, var(--cinza-md), #9CA3AF); color: var(--cinza-txt); }
+    .btn-sm {
+      padding: 6px 14px; border: none; border-radius: var(--radius-pill);
+      font-family: 'Nunito', sans-serif; font-size: .78rem; font-weight: 700;
+      cursor: pointer; color: var(--branco); transition: transform .15s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-sm:hover { transform: scale(1.06); }
+    .btn-editar  { background: var(--verde); }
+    .btn-excluir { background: var(--coral); }
+    .btn-pdf-sm  { background: var(--azul); }
+    .btn-jpg-sm  { background: var(--verde); }
+
+    /* SPINNER */
+    .spinner-wrap { display: none; text-align: center; padding: 20px; }
+    .spinner-kids {
+      display: inline-block; width: 46px; height: 46px;
+      border: 5px solid var(--cinza-md);
+      border-top-color: var(--roxo); border-right-color: var(--laranja);
+      border-radius: 50%; animation: spin .8s linear infinite;
+    }
+    .spinner-label { font-weight: 700; color: var(--roxo); margin-top: 10px; font-size: .93rem; }
+
+    /* COLUNA DO MEIO */
+    .col-meio { display: flex; flex-direction: column; gap: 20px; }
+
+    /* ESTADO VAZIO */
+    .preview-vazio {
+      background: rgba(255,255,255,0.97); border-radius: var(--radius-md);
+      box-shadow: var(--sombra); padding: 40px 24px; text-align: center;
+    }
+    .pv-emoji  { font-size: 3.5rem; display: block; margin-bottom: 14px; }
+    .pv-titulo {
+      font-family: 'Fredoka One', cursive; font-size: 1.3rem;
+      color: var(--roxo); margin-bottom: 8px;
+    }
+    .pv-desc { font-size: .9rem; color: #9CA3AF; line-height: 1.6; }
+
+    /* CARD CONFERÊNCIA */
+    .conferencia-card {
+      background: rgba(255,255,255,0.97); border-radius: var(--radius-md);
+      box-shadow: var(--sombra); overflow: hidden;
+      display: none; animation: fadeIn .4s ease;
+    }
+    .conf-header {
+      background: linear-gradient(135deg, var(--dourado), var(--laranja));
+      padding: 14px 20px; color: var(--branco);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .conf-header .ch-titulo {
+      font-family: 'Fredoka One', cursive; font-size: 1.2rem;
+    }
+    .conf-header .ch-badge {
+      background: rgba(255,255,255,.25); padding: 4px 12px;
+      border-radius: var(--radius-pill); font-size: .75rem; font-weight: 800;
+    }
+    .conf-body { padding: 20px; }
+    .conf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .conf-item {
+      background: var(--cinza-cl); border-radius: 12px;
+      padding: 12px 14px; border-left: 4px solid var(--azul);
+    }
+    .conf-item:nth-child(2n) { border-left-color: var(--verde); }
+    .conf-item:nth-child(3n) { border-left-color: var(--roxo); }
+    .conf-item:nth-child(4n) { border-left-color: var(--coral); }
+    .conf-item:nth-child(5n) { border-left-color: var(--dourado); }
+    .conf-item-full {
+      grid-column: 1 / -1;
+      background: var(--cinza-cl); border-radius: 12px;
+      padding: 12px 14px; border-left: 4px solid var(--roxo);
+    }
+    .conf-label {
+      font-size: .72rem; font-weight: 800; color: #9CA3AF;
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px;
+    }
+    .conf-valor {
+      font-size: .9rem; font-weight: 600; color: var(--cinza-txt);
+      line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .conf-imagens {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 8px; margin-top: 8px;
+    }
+    .conf-img-box {
+      aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+      background: var(--cinza-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .conf-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .conf-acoes {
+      display: flex; gap: 10px; margin-top: 16px;
+      padding-top: 16px; border-top: 2px solid var(--cinza-md);
+    }
+
+    /* CARD PREVIEW */
+    .preview-card {
+      background: rgba(255,255,255,0.97); border-radius: var(--radius-md);
+      box-shadow: var(--sombra-lg); overflow: hidden;
+      display: none; animation: fadeIn .5s ease;
+    }
+    .prev-header {
+      background: linear-gradient(135deg, var(--verde), #0D9488);
+      padding: 14px 20px; color: var(--branco);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .prev-header .ph-titulo {
+      font-family: 'Fredoka One', cursive; font-size: 1.2rem;
+    }
+    .prev-header .ph-badge {
+      background: rgba(255,255,255,.25); padding: 4px 12px;
+      border-radius: var(--radius-pill); font-size: .75rem; font-weight: 800;
+    }
+    .prev-info { padding: 14px 20px 0; }
+    .prev-tema {
+      font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--roxo);
+    }
+    .prev-data { font-size: .8rem; color: #9CA3AF; margin-top: 2px; }
+    .prev-img-wrap {
+      padding: 16px; background: var(--cinza-cl);
+      display: flex; justify-content: center; align-items: center;
+      min-height: 180px; margin-top: 14px;
+    }
+    .prev-img-wrap img {
+      max-width: 100%; max-height: 500px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      cursor: zoom-in; transition: transform .3s;
+    }
+    .prev-img-wrap img:hover { transform: scale(1.02); }
+    .prev-downloads { padding: 16px 20px; border-top: 2px solid var(--cinza-md); }
+    .prev-dl-titulo {
+      font-weight: 800; font-size: .85rem; color: var(--cinza-txt);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+    }
+    .prev-dl-btns { display: flex; gap: 10px; }
+    .prev-dl-btns a {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; padding: 13px 0; border-radius: var(--radius-pill);
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800;
+      color: var(--branco); text-decoration: none; flex: 1;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .prev-dl-btns a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.18); filter: brightness(1.08);
+    }
+    .dl-pdf { background: linear-gradient(135deg, var(--azul), #6366F1); }
+    .dl-jpg { background: linear-gradient(135deg, var(--verde), #0D9488); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.88); z-index: 9999;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.ativo { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 90vh;
+      border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    }
+    .lb-fechar {
+      position: absolute; top: 20px; right: 24px;
+      color: var(--branco); font-size: 2.2rem; cursor: pointer;
+      font-weight: 800; transition: transform .2s;
+    }
+    .lb-fechar:hover { transform: scale(1.2) rotate(90deg); }
+
+    /* SIDEBAR */
+    .sidebar-kids { display: flex; flex-direction: column; gap: 12px; }
+    .sidebar-titulo {
+      font-family: 'Fredoka One', cursive; font-size: 1.3rem;
+      color: var(--roxo); display: flex; align-items: center;
+      gap: 8px; margin-bottom: 4px;
+    }
+    .hist-card {
+      background: rgba(255,255,255,0.97); border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07); padding: 13px 15px;
+      border-left: 5px solid var(--laranja);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .hist-card:nth-child(2n) { border-left-color: var(--azul); }
+    .hist-card:nth-child(3n) { border-left-color: var(--verde); }
+    .hist-card:nth-child(4n) { border-left-color: var(--roxo); }
+    .hist-card:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+    .hist-tema {
+      font-weight: 800; font-size: .9rem; margin-bottom: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hist-data { font-size: .75rem; color: #9CA3AF; margin-bottom: 9px; }
+    .hist-acoes { display: flex; gap: 7px; flex-wrap: wrap; }
+    .hist-vazio { text-align: center; color: #9CA3AF; font-style: italic; padding: 20px 0; }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(135deg, var(--coral), var(--roxo));
+      color: var(--branco); text-align: center;
+      padding: 22px 20px; margin-top: 40px;
+      font-weight: 700; font-size: .9rem;
+      position: relative; z-index: 1;
+    }
+
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes spin   { to{transform:rotate(360deg)} }
+    .fade-in { animation: fadeIn .5s ease forwards; }
+
+    @media(max-width:768px) {
+      .header-kids h1  { font-size: 1.7rem; }
+      .header-logo     { height: 50px; left: 10px; }
+      .upload-grid     { grid-template-columns: 1fr; }
+      .btn-row         { flex-direction: column; }
+      .conf-grid       { grid-template-columns: 1fr; }
+      .conf-imagens    { grid-template-columns: repeat(2,1fr); }
+      .prev-dl-btns    { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="fecharLightbox()">
+  <span class="lb-fechar" onclick="fecharLightbox()">✕</span>
+  <img id="lbImg" src="" alt="Preview ampliado">
+</div>
+
+<!-- HEADER -->
+<header class="header-kids">
+  <img src="/assets/7.png"
+       alt="Logo Devocional Kids"
+       class="header-logo"
+       onerror="this.style.display='none'">
+  <h1>DEVOCIONAL EU & DEUS KIDS</h1>
+  <p class="sub">♦ Crescendo com Deus todos os dias ♦</p>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar-kids">
+  <a href="/" class="nav-inicio">🏠 Início</a>
+  <a href="/leitura" class="nav-leitura">📖 Leitura</a>
+</nav>
+
+<!-- CONTAINER -->
+<div class="container-kids">
+
+  <!-- COL 1: FORMULÁRIO -->
+  <div class="card-kids fade-in">
+    <div class="card-titulo">✏️ Criar Devocional</div>
+
+    <div class="form-grupo">
+      <label>🎯 Tema do Dia</label>
+      <input type="text" id="tema" placeholder="Ex: O Espírito que Guia">
+    </div>
+    <div class="form-grupo">
+      <label>📖 Versículo</label>
+      <textarea id="versiculo" rows="3" placeholder="Digite o versículo completo..."></textarea>
+    </div>
+    <div class="form-grupo">
+      <label>🔖 Referência Bíblica</label>
+      <input type="text" id="ref" placeholder="Ex: Romanos 8:14">
+    </div>
+    <div class="form-grupo">
+      <label>💡 O que aprendemos?</label>
+      <textarea id="mensagem" rows="3" placeholder="Mensagem principal do devocional..."></textarea>
+    </div>
+    <div class="form-grupo">
+      <label>🏆 Desafio do Dia</label>
+      <textarea id="aplicacao" rows="3" placeholder="Desafio prático para as crianças..."></textarea>
+    </div>
+    <div class="form-grupo">
+      <label>🙏 Oração</label>
+      <textarea id="oracao" rows="3" placeholder="Oração do dia..."></textarea>
+    </div>
+    <div class="form-grupo">
+      <label>❤️ Guardar no Coração</label>
+      <textarea id="frase" rows="2" placeholder="Frase para memorizar..."></textarea>
+    </div>
+
+    <div class="sep">
+      <div class="linha"></div>
+      <span class="s1"></span><span class="s2"></span><span class="s3"></span>
+      <span class="s4"></span><span class="s5"></span><span class="s6"></span>
+      <div class="linha"></div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="upload-grid">
+      <div class="upload-box">
+        <div class="upload-icon">🎨</div>
+        <div class="upload-label">1. A História</div>
+        <input type="file" id="img0" accept="image/*">
+        <img class="upload-preview" id="prev0" alt="">
+      </div>
+      <div class="upload-box">
+        <div class="upload-icon">📚</div>
+        <div class="upload-label">2. O Ensino</div>
+        <input type="file" id="img1" accept="image/*">
+        <img class="upload-preview" id="prev1" alt="">
+      </div>
+      <div class="upload-box">
+        <div class="upload-icon">⚡</div>
+        <div class="upload-label">3. O Desafio</div>
+        <input type="file" id="img2" accept="image/*">
+        <img class="upload-preview" id="prev2" alt="">
+      </div>
+      <div class="upload-box">
+        <div class="upload-icon">🙏</div>
+        <div class="upload-label">4. A Oração</div>
+        <input type="file" id="img3" accept="image/*">
+        <img class="upload-preview" id="prev3" alt="">
+      </div>
+    </div>
+
+    <!-- BOTÕES -->
+    <div class="btn-row">
+      <button class="btn-kids btn-gerar" onclick="prepararConferencia()">
+        👁️ CONFERIR E GERAR
+      </button>
+      <button class="btn-kids btn-limpar" onclick="limparFormulario()">
+        🗑️ Limpar
+      </button>
+    </div>
+
+    <!-- SPINNER -->
+    <div class="spinner-wrap" id="spinnerWrap">
+      <div class="spinner-kids"></div>
+      <div class="spinner-label">Gerando devocional... ✨</div>
+    </div>
+  </div>
+
+  <!-- COL 2: CONFERÊNCIA + PREVIEW -->
+  <div class="col-meio fade-in">
+
+    <!-- VAZIO -->
+    <div class="preview-vazio" id="previewVazio">
+      <span class="pv-emoji">🎨</span>
+      <div class="pv-titulo">Preview do Devocional</div>
+      <p class="pv-desc">
+        Preencha o formulário e clique em<br>
+        <strong>👁️ CONFERIR E GERAR</strong><br>
+        para revisar antes de salvar!
+      </p>
+    </div>
+
+    <!-- CONFERÊNCIA -->
+    <div class="conferencia-card" id="conferenciaCard">
+      <div class="conf-header">
+        <div class="ch-titulo">👁️ Confira antes de salvar</div>
+        <div class="ch-badge">REVISÃO</div>
+      </div>
+      <div class="conf-body">
+        <div class="conf-grid">
+          <div class="conf-item">
+            <div class="conf-label">🎯 Tema</div>
+            <div class="conf-valor" id="c-tema">—</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-label">🔖 Referência</div>
+            <div class="conf-valor" id="c-ref">—</div>
+          </div>
+          <div class="conf-item-full">
+            <div class="conf-label">📖 Versículo</div>
+            <div class="conf-valor" id="c-versiculo">—</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-label">💡 O que aprendemos?</div>
+            <div class="conf-valor" id="c-mensagem">—</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-label">🏆 Desafio</div>
+            <div class="conf-valor" id="c-aplicacao">—</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-label">🙏 Oração</div>
+            <div class="conf-valor" id="c-oracao">—</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-label">❤️ Guardar no Coração</div>
+            <div class="conf-valor" id="c-frase">—</div>
+          </div>
+          <div class="conf-item-full">
+            <div class="conf-label">🖼️ Imagens selecionadas</div>
+            <div class="conf-imagens" id="c-imagens"></div>
+          </div>
+        </div>
+        <div class="conf-acoes">
+          <button class="btn-kids btn-gerar"
+                  onclick="confirmarEGerar()" style="flex:2">
+            ✅ CONFIRMAR E SALVAR
+          </button>
+          <button class="btn-kids btn-limpar"
+                  onclick="voltarFormulario()" style="flex:1">
+            ✏️ Editar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW APÓS SALVAR -->
+    <div class="preview-card" id="previewCard">
+      <div class="prev-header">
+        <div class="ph-titulo">✅ Devocional Salvo!</div>
+        <div class="ph-badge">PRONTO</div>
+      </div>
+      <div class="prev-info">
+        <div class="prev-tema" id="prevTema">—</div>
+        <div class="prev-data" id="prevData">—</div>
+      </div>
+      <div class="prev-img-wrap" id="prevImgWrap">
+        <img id="prevImg" src="" alt="Preview do devocional"
+             onclick="abrirLightbox(this.src)"
+             title="Clique para ampliar">
+      </div>
+      <div class="prev-downloads">
+        <div class="prev-dl-titulo">📥 Baixar Arquivos</div>
+        <div class="prev-dl-btns">
+          <a id="dlPdf" href="#" class="dl-pdf" download>📄 Baixar PDF</a>
+          <a id="dlJpg" href="#" class="dl-jpg" download>🖼️ Baixar JPG</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COL 3: HISTÓRICO -->
+  <div class="sidebar-kids col-sidebar fade-in">
+    <div class="sidebar-titulo">📚 Histórico</div>
+
+    {% if historico %}
+      {% for item in historico %}
+      <div class="hist-card">
+        <div class="hist-tema">{{ item.tema or 'Sem título' }}</div>
+        <div class="hist-data">📅 {{ item.data_br or '' }}</div>
+        <div class="hist-acoes">
+          <button class="btn-sm btn-editar"
+                  onclick="carregarDevocional('{{ item.id }}')">
+            ✏️ Editar
+          </button>
+          <button class="btn-sm btn-excluir"
+                  onclick="excluirDevocional('{{ item.id }}')">
+            🗑️ Excluir
+          </button>
+          {% if item.pdf %}
+          <a href="/baixar/{{ item.pdf }}"
+             class="btn-sm btn-pdf-sm" download>📄 PDF</a>
+          {% endif %}
+          {% if item.jpg %}
+          <a href="/baixar_imagem/{{ item.jpg }}?dl=1"
+             class="btn-sm btn-jpg-sm" download>🖼️ JPG</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="hist-vazio">
+        Nenhum devocional ainda 😊<br>Crie o primeiro!
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<footer>
+  <p>♦ Devocional Eu & Deus Kids — Crescendo com Deus todos os dias ♦</p>
+</footer>
+
+<script>
+// ════ VARIÁVEIS GLOBAIS ════
+let imagensB64 = [null, null, null, null];
+
+// ════ UPLOAD PREVIEW ════
+[0,1,2,3].forEach(i => {
+  document.getElementById('img'+i).addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      imagensB64[i] = e.target.result;
+      const prev = document.getElementById('prev'+i);
+      const box  = this.closest('.upload-box');
+      prev.src = e.target.result;
+      prev.style.display = 'block';
+      box.querySelector('.upload-icon').style.display = 'none';
+      box.querySelector('.upload-label').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// ════ PASSO 1: CONFERÊNCIA ════
+function prepararConferencia() {
+  const tema = document.getElementById('tema').value.trim();
+  if (!tema) {
+    alert('⚠️ Preencha o Tema do Dia antes de continuar!');
+    document.getElementById('tema').focus();
+    return;
+  }
+  document.getElementById('c-tema').textContent      = tema;
+  document.getElementById('c-ref').textContent       = document.getElementById('ref').value.trim()       || '—';
+  document.getElementById('c-versiculo').textContent = document.getElementById('versiculo').value.trim() || '—';
+  document.getElementById('c-mensagem').textContent  = document.getElementById('mensagem').value.trim()  || '—';
+  document.getElementById('c-aplicacao').textContent = document.getElementById('aplicacao').value.trim() || '—';
+  document.getElementById('c-oracao').textContent    = document.getElementById('oracao').value.trim()    || '—';
+  document.getElementById('c-frase').textContent     = document.getElementById('frase').value.trim()     || '—';
+
+  const emojis = ['🎨','📚','⚡','🙏'];
+  const cont = document.getElementById('c-imagens');
+  cont.innerHTML = '';
+  [0,1,2,3].forEach(i => {
+    const box = document.createElement('div');
+    box.className = 'conf-img-box';
+    if (imagensB64[i]) {
+      const img = document.createElement('img');
+      img.src = imagensB64[i];
+      box.appendChild(img);
+    } else {
+      box.textContent = emojis[i];
+    }
+    cont.appendChild(box);
+  });
+
+  document.getElementById('previewVazio').style.display    = 'none';
+  document.getElementById('previewCard').style.display     = 'none';
+  document.getElementById('conferenciaCard').style.display = 'block';
+  document.getElementById('conferenciaCard')
+    .scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ════ VOLTAR PARA EDITAR ════
+function voltarFormulario() {
+  document.getElementById('conferenciaCard').style.display = 'none';
+  document.getElementById('previewVazio').style.display    = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ════ PASSO 2: CONFIRMAR E SALVAR ════
+async function confirmarEGerar() {
+  document.getElementById('conferenciaCard').style.display = 'none';
+  document.getElementById('spinnerWrap').style.display     = 'block';
+
+  try {
+    const payload = {
+      tema      : document.getElementById('tema').value.trim(),
+      versiculo : document.getElementById('versiculo').value.trim(),
+      ref       : document.getElementById('ref').value.trim(),
+      mensagem  : document.getElementById('mensagem').value.trim(),
+      aplicacao : document.getElementById('aplicacao').value.trim(),
+      oracao    : document.getElementById('oracao').value.trim(),
+      frase     : document.getElementById('frase').value.trim(),
+      caminhos_imagens: imagensB64
+    };
+
+    const resp = await fetch('/gerar', {
+      method : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify(payload)
+    });
+    const data = await resp.json();
+
+    if (resp.ok && data.sucesso) {
+      mostrarPreview(data, payload.tema);
+    } else {
+      throw new Error(data.erro || 'Erro desconhecido');
+    }
+  } catch (err) {
+    const v = document.getElementById('previewVazio');
+    v.style.display = 'block';
+    v.innerHTML = `
+      <span class="pv-emoji">❌</span>
+      <div class="pv-titulo" style="color:var(--coral)">Erro ao gerar</div>
+      <p class="pv-desc">${err.message}</p>
+      <button class="btn-kids btn-gerar"
+              style="margin-top:16px;flex:none;padding:10px 20px;max-width:220px"
+              onclick="location.reload()">🔄 Tentar novamente</button>`;
+  } finally {
+    document.getElementById('spinnerWrap').style.display = 'none';
+  }
+}
+
+// ════ MOSTRAR PREVIEW DO JPG ════
+function mostrarPreview(data, tema) {
+  document.getElementById('previewVazio').style.display    = 'none';
+  document.getElementById('conferenciaCard').style.display = 'none';
+
+  const card = document.getElementById('previewCard');
+  card.style.display = 'block';
+
+  document.getElementById('prevTema').textContent =
+    tema || 'Devocional Kids';
+  document.getElementById('prevData').textContent =
+    '📅 ' + new Date().toLocaleDateString('pt-BR',
+      { day:'2-digit', month:'long', year:'numeric' });
+
+  const imgEl  = document.getElementById('prevImg');
+  const wrap   = document.getElementById('prevImgWrap');
+  const urlImg = '/baixar_imagem/' + data.jpg + '?t=' + Date.now();
+
+  imgEl.style.display = 'block';
+  imgEl.src = urlImg;
+  imgEl.onerror = () => {
+    setTimeout(() => {
+      imgEl.src = urlImg + '&r=1';
+      imgEl.onerror = () => {
+        wrap.innerHTML =
+          '<p style="color:#9CA3AF;padding:20px;text-align:center">' +
+          '🖼️ Clique em <strong>Baixar JPG</strong> para ver a imagem</p>';
+      };
+    }, 1200);
+  };
+
+  document.getElementById('dlPdf').href = '/baixar/' + data.pdf;
+  document.getElementById('dlPdf').setAttribute('download', data.pdf);
+  document.getElementById('dlJpg').href = '/baixar_imagem/' + data.jpg + '?dl=1';
+  document.getElementById('dlJpg').setAttribute('download', data.jpg);
+
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => location.reload(), 2500);
+}
+
+// ════ LIGHTBOX ════
+function abrirLightbox(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('ativo');
+}
+function fecharLightbox() {
+  document.getElementById('lightbox').classList.remove('ativo');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fecharLightbox();
+});
+
+// ════ LIMPAR ════
+function limparFormulario() {
+  ['tema','versiculo','ref','mensagem','aplicacao','oracao','frase']
+    .forEach(id => { document.getElementById(id).value = ''; });
+  [0,1,2,3].forEach(i => {
+    imagensB64[i] = null;
+    const inp  = document.getElementById('img'+i);
+    const prev = document.getElementById('prev'+i);
+    const box  = inp.closest('.upload-box');
+    inp.value = '';
+    prev.src = ''; prev.style.display = 'none';
+    box.querySelector('.upload-icon').style.display = '';
+    box.querySelector('.upload-label').style.display = '';
+  });
+  document.getElementById('conferenciaCard').style.display = 'none';
+  document.getElementById('previewCard').style.display     = 'none';
+  document.getElementById('previewVazio').style.display    = 'block';
+}
+
+// ════ CARREGAR DO HISTÓRICO ════
+async function carregarDevocional(id) {
+  try {
+    const resp = await fetch('/carregar/'+id);
+    const data = await resp.json();
+    if (data) {
+      ['tema','versiculo','ref','mensagem','aplicacao','oracao','frase']
+        .forEach(k => {
+          const el = document.getElementById(k);
+          if (el) el.value = data[k] || '';
+        });
+      imagensB64 = [null,null,null,null];
+      document.getElementById('conferenciaCard').style.display = 'none';
+      document.getElementById('previewCard').style.display     = 'none';
+      document.getElementById('previewVazio').style.display    = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  } catch(e) { alert('Erro ao carregar devocional.'); }
+}
+
+// ════ EXCLUIR ════
+async function excluirDevocional(id) {
+  if (!confirm('Tem certeza que deseja excluir este devocional?')) return;
+  try {
+    const resp = await fetch('/excluir/'+id, { method: 'DELETE' });
+    const data = await resp.json();
+    if (data.sucesso) location.reload();
+    else alert('Erro ao excluir.');
+  } catch(e) { alert('Erro ao excluir.'); }
+}
+</script>
+</body>
+</html>
